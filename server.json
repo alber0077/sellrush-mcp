@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "com.sellrush/mcp",
+  "description": "Official Sellrush MCP server for managing brands, products, orders, and storefront operations via OAuth 2.1.",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/sellrush/sellrush-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@sellrush/mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://app.sellrush.com/api/mcp"
+    }
+  ]
+}

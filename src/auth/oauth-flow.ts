@@ -186,6 +186,8 @@ async function refreshStoredCredentials(
   return updated;
 }
 
+let inFlightAuth: Promise<string> | null = null;
+
 export async function getValidAccessToken(baseUrl: string): Promise<string> {
   const apiKey = process.env.SELLRUSH_API_KEY?.trim();
   if (apiKey) return apiKey;
@@ -194,12 +196,20 @@ export async function getValidAccessToken(baseUrl: string): Promise<string> {
   if (stored && stored.expiresAt > Date.now() + 60_000) {
     return stored.accessToken;
   }
-  if (stored) {
-    const refreshed = await refreshStoredCredentials(baseUrl, stored);
-    if (refreshed) return refreshed.accessToken;
+
+  if (!inFlightAuth) {
+    inFlightAuth = (async () => {
+      if (stored) {
+        const refreshed = await refreshStoredCredentials(baseUrl, stored);
+        if (refreshed) return refreshed.accessToken;
+      }
+      const loggedIn = await loginWithOAuth(baseUrl);
+      return loggedIn.accessToken;
+    })().finally(() => {
+      inFlightAuth = null;
+    });
   }
-  const loggedIn = await loginWithOAuth(baseUrl);
-  return loggedIn.accessToken;
+  return inFlightAuth;
 }
 
 export async function logoutOAuth(baseUrl: string): Promise<void> {

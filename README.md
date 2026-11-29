@@ -61,3 +61,4 @@ npx @sellrush/mcp logout
 ## License
 
 MIT
+# sellrush-mcp

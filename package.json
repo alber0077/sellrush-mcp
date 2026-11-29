@@ -39,10 +39,10 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/sellrush/sellrush-mcp.git"
+    "url": "https://github.com/alber0077/sellrush-mcp.git"
   },
-  "homepage": "https://github.com/sellrush/sellrush-mcp#readme",
+  "homepage": "https://github.com/alber0077/sellrush-mcp#readme",
   "bugs": {
-    "url": "https://github.com/sellrush/sellrush-mcp/issues"
+    "url": "https://github.com/alber0077/sellrush-mcp/issues"
   }
 }

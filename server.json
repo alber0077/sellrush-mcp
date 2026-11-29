@@ -20,7 +20,7 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://app.sellrush.com/api/mcp"
+      "url": "https://sellrush.app/api/mcp"
     }
   ]
 }

@@ -18,7 +18,7 @@ Point your MCP client directly to the Sellrush MCP endpoint:
 {
   "mcpServers": {
     "sellrush": {
-      "url": "https://app.sellrush.com/api/mcp"
+      "url": "https://sellrush.app/api/mcp"
     }
   }
 }
@@ -53,7 +53,7 @@ npx @sellrush/mcp logout
 
 | Variable | Description | Default |
 | --- | --- | --- |
-| `SELLRUSH_URL` | Sellrush dashboard origin | `https://app.sellrush.com` |
+| `SELLRUSH_URL` | Sellrush dashboard origin | `https://sellrush.app` |
 | `SELLRUSH_API_KEY` | Optional static API key (`ayn_live_v2_...`) for headless usage | — |
 | `SELLRUSH_BRAND_ID` | Optional default brand ID header (`x-brand-id`) | — |
 | `SELLRUSH_LOCALE` | Preferred tool description locale (`en` or `es`) | `en` |

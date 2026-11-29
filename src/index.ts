@@ -3,7 +3,7 @@
 import { loginWithOAuth, logoutOAuth } from "./auth/oauth-flow.js";
 import { runStdioBridge } from "./bridge.js";
 
-const DEFAULT_BASE_URL = "https://app.sellrush.com";
+const DEFAULT_BASE_URL = "https://sellrush.app";
 
 function resolveBaseUrl(): string {
   return (process.env.SELLRUSH_URL || DEFAULT_BASE_URL).trim().replace(/\/+$/, "");
